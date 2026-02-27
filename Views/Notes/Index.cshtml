@@ -1,0 +1,57 @@
+﻿@model IEnumerable<Notes.Models.Note>
+
+<h2>Notes</h2>
+
+<div class="search-bar">
+    <form method="get">
+        <input type="text" name="search" placeholder="Search notes..." />
+        <button type="submit" class="btn-primary">Search</button>
+    </form>
+
+    <a asp-controller="Notes" asp-action="Create">
+        <button class="btn-success">+ Create</button>
+    </a>
+</div>
+
+@if (ViewBag.NoResultMessage != null)
+{
+    <p style="color:red; margin-bottom:15px;">
+        @ViewBag.NoResultMessage
+    </p>
+}
+
+<table class="notes-table">
+    <thead>
+        <tr>
+            <th class="col-title">Title</th>
+            <th class="col-content">Content</th>
+            <th class="col-created">Created</th>
+            <th class="col-actions">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>@item.Content</td>
+                <td>@item.CreatedAt.ToString("dd-MM-yyyy HH:mm")</td>
+                <td class="actions-cell">
+                    <a asp-action="Edit"
+                       asp-route-id="@item.Id"
+                       class="btn-warning action-btn">
+                        Edit
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@item.Id"
+                       class="btn-danger action-btn"
+                       onclick="return confirm('Delete this note?');">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
